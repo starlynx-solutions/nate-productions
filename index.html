@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nate Productions | Videography, Photography & Video Editing</title>
+<meta name="description" content="Bike montages, ride reels, events, brands and portraits in Batangas City and nearby.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F5;--ink:#171213;--mute:#6B5D5F;--wine:#6E1420;--line:#E4D9D5;--dark:#141011;--head:'Barlow Condensed',Impact,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid #C4505E;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.logo,.price{font-family:var(--head);text-transform:uppercase;line-height:1}
+h2{font-size:clamp(36px,5vw,58px)}
+h3{font-size:24px;letter-spacing:.01em}
+section{padding:96px 0;scroll-margin-top:64px}
+.head{margin-bottom:40px}
+.head p{color:var(--mute);margin-top:8px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(20,16,17,.94);color:#fff;backdrop-filter:blur(8px)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;letter-spacing:.04em;white-space:nowrap}
+header nav{display:flex;gap:28px;font-size:13px;font-weight:500;color:#C9BCBE;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+header nav a{padding:6px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .35s var(--ease),color .2s}
+header nav a:hover,header nav a.here{color:#fff;background-size:100% 1px}
+
+.btn{display:inline-block;padding:14px 24px;font-weight:600;font-size:14px;border:1px solid transparent;border-radius:4px;transition:background .25s,border-color .25s}
+.solid{background:var(--wine);color:#fff}
+.solid:hover{background:#8A1B2A}
+.ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.ghost:hover{border-color:#fff}
+
+.quick{display:flex;align-items:center;gap:6px}
+.quick .btn{padding:8px 14px;margin-left:8px;white-space:nowrap}
+.icon{display:grid;place-items:center;width:36px;height:36px;border-radius:4px}
+.icon:hover{background:rgba(255,255,255,.12)}
+.icon svg{width:20px;height:20px}
+.follow{margin-top:20px;font-size:13px;color:#C9BCBE}
+.follow a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bar{display:none}
+
+/* Hero */
+#top{background:var(--dark);color:#fff;padding:72px 0 0}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:72px}
+.kicker{color:#C9BCBE;font-size:13px;font-weight:500;margin-bottom:20px}
+h1{font-size:clamp(54px,8.4vw,112px);line-height:.9;margin-bottom:24px}
+h1 span{display:block;overflow:hidden;padding-top:.04em}
+h1 i{display:block;font-style:normal;animation:rise .9s var(--ease) both}
+h1 span:nth-child(2) i{animation-delay:.1s}
+h1 span:nth-child(3) i{animation-delay:.2s;color:#C4505E}
+.lead{color:#C9BCBE;max-width:44ch;margin-bottom:32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.fade{animation:fade .8s .45s both}
+
+/* Media frames: put <img> or <video> inside .shot, before the label */
+.shot{position:relative;overflow:hidden;background:linear-gradient(135deg,#2A2022,#1B1516);color:#9E8E91;display:grid;place-items:center;font-size:12px;font-weight:500;aspect-ratio:4/3}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.shot::before{content:"";position:absolute;inset:14px;z-index:1;pointer-events:none;transition:inset .45s var(--ease);
+  --c:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,.65));
+  background:var(--c) 0 0/22px 1px,var(--c) 0 0/1px 22px,var(--c) 100% 0/22px 1px,var(--c) 100% 0/1px 22px,var(--c) 0 100%/22px 1px,var(--c) 0 100%/1px 22px,var(--c) 100% 100%/22px 1px,var(--c) 100% 100%/1px 22px;background-repeat:no-repeat}
+.hero .shot{animation:open 1.1s .15s var(--ease) both}
+.rec{position:absolute;top:28px;left:28px;z-index:1;color:#fff;font-size:11px;font-weight:600;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#E0404F;animation:blink 1.6s steps(1) infinite}
+
+/* Moving lane line */
+.road{height:4px;background:repeating-linear-gradient(90deg,#C4505E 0 40px,transparent 40px 72px);animation:road 1s linear infinite}
+
+/* Work */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:40px 20px}
+.work{grid-column:span 2}
+.work:nth-child(-n+2){grid-column:span 3}
+.work .shot{margin-bottom:14px}
+.work:hover .shot::before{inset:24px}
+.work:hover img{transform:scale(1.04)}
+.work p,.row p{color:var(--mute);font-size:14px}
+.work p{margin-top:4px}
+
+/* Reel */
+#reel{background:var(--dark);color:#fff}
+#reel .head p{color:#C9BCBE}
+#reel .shot{aspect-ratio:21/9}
+
+/* Packages */
+.row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:32px;align-items:center;padding:32px 0;border-top:1px solid var(--line);transition:padding .35s var(--ease)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{padding-left:12px}
+.row h3{font-size:30px}
+.row b{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-top:4px}
+.price{font-size:44px;font-weight:700;color:var(--wine);text-align:right;min-width:190px}
+.price small{font:500 13px Inter,sans-serif;text-transform:none;color:var(--mute)}
+.note{margin-top:24px;font-size:14px}
+.note a{color:var(--wine);font-weight:600;text-decoration:underline}
+
+/* Process */
+#process{background:#F1E9E6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 2px no-repeat;padding-top:22px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:700 56px/1 var(--head);color:var(--wine);margin-bottom:16px}
+.steps p{color:var(--mute);font-size:14px;margin-top:8px}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--wine);font-size:20px;line-height:1;transition:transform .3s var(--ease)}
+[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:20px;animation:fade .4s both}
+
+.faq-side{position:sticky;top:104px}
+.faq-side dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.faq-side dl div{display:flex;flex-direction:column;background:var(--bg);padding:18px}
+.faq-side dt{font-size:12px;color:var(--mute)}
+.faq-side dd{font:700 36px/1.1 var(--head);text-transform:uppercase;color:var(--wine)}
+.faq-side p{color:var(--mute);margin-bottom:14px}
+
+/* Contact */
+footer{background:var(--wine);color:#fff;padding:96px 0 32px;scroll-margin-top:64px}
+footer h2{font-size:clamp(48px,8vw,104px);line-height:.92;margin-bottom:20px}
+footer>.wrap>p{color:#EBD0D3;max-width:52ch}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0 0}
+.contacts div{border-top:1px solid rgba(255,255,255,.3);padding-top:16px;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.contacts small{display:block;color:#EBD0D3;font-size:12px;margin-bottom:4px}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:16px;margin-top:32px}
+.soc a{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:10px;color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.soc a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.soc svg{flex:none;width:34px;height:34px}
+.soc b{display:block;font-size:19px;font-weight:600;line-height:1.3}
+.soc small{display:block;font-size:13px;line-height:1.4}
+.go{margin-left:auto;font-size:22px;transition:transform .25s var(--ease)}
+.soc a:hover .go{transform:translateX(4px)}
+.fb{background:#1466D8}
+.ig{background:linear-gradient(45deg,#C2410C,#C81E67 50%,#7B2FBF)}
+.bottom{margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#EBD0D3}
+
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes road{to{background-position:-72px 0}}
+
+/* Scroll reveals: play once. Each block moves in its own way. */
+.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.off{opacity:0;transform:translateY(24px)}
+
+/* Work: frames wipe open */
+.work.off{opacity:1;transform:none}
+.work .shot{transition:clip-path .9s var(--ease)}
+.work.off .shot{clip-path:inset(0 100% 0 0)}
+.work:nth-child(even) .shot{transition-delay:.12s}
+
+/* Packages: slide in from the left */
+.row.rv{transition:opacity .6s,transform .7s var(--ease),padding .35s var(--ease)}
+.row.off{transform:translateX(-32px)}
+
+/* Process: rules draw across, one after another */
+.steps li.rv{transition:opacity .6s,background-size 1s var(--ease)}
+.steps li.off{transform:none;background-size:0 2px}
+.steps li:nth-child(2){transition-delay:.15s}
+.steps li:nth-child(3){transition-delay:.3s}
+
+@media(max-width:860px){
+  section{padding:64px 0}
+  .logo{font-size:19px}
+  .nav{flex-wrap:wrap;align-content:center;gap:4px;height:88px}
+  header nav{order:3;width:100%;justify-content:space-between;gap:12px}
+  .soc{grid-template-columns:1fr}
+  .quick .icon{display:none}
+  .quick .btn{margin:0;padding:6px 12px}
+  .logo{font-size:18px}
+  #reel .shot{aspect-ratio:16/9}
+  body{padding-bottom:56px}
+  .bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--dark);color:#fff;border-top:1px solid #3A2E30;padding-bottom:env(safe-area-inset-bottom)}
+  .bar a{display:grid;place-items:center;height:56px;font-size:13px;font-weight:600}
+  section,footer{scroll-margin-top:88px}
+  #top{padding:48px 0 0}
+  .hero,.steps,.faq,.contacts{grid-template-columns:1fr}
+  .hero{gap:40px;padding-bottom:48px}
+  .faq-side{position:static}
+  .work,.work:nth-child(-n+2){grid-column:1/-1}
+  .row{grid-template-columns:1fr;gap:10px}
+  .price{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Nate Productions</a>
+    <nav>
+      <a href="#work">Work</a><a href="#reel">Showreel</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="quick">
+      <a class="icon" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg></a>
+      <a class="icon" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+      <a class="btn solid" href="#contact">Book now</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker fade">Batangas City & nearby</p>
+      <h1><span><i>Every ride,</i></span> <span><i>every frame,</i></span> <span><i>on film.</i></span></h1>
+      <p class="lead fade">Videography, photography and video editing for bike montages, ride reels, events, brands and portraits.</p>
+      <div class="acts fade">
+        <a class="btn solid" href="#contact">Book a shoot</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <p class="follow fade">Latest work on <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a> and <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div class="shot"><span class="rec">REC</span><span>Photo coming soon</span></div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head rv"><h2>Selected work</h2><p>Bike montages, ride edits, events and photography.</p></div>
+    <div class="grid">
+      <article class="work rv"><div class="shot">Video coming soon</div><h3>Bike Montage</h3><p>Rolling shots, speed ramps and sound design</p></article>
+      <article class="work rv"><div class="shot">Video coming soon</div><h3>Ride & Crew Recap</h3><p>Weekend convoy and highway highlights</p></article>
+      <article class="work rv"><div class="shot">Photo coming soon</div><h3>Motorcycle Stills</h3><p>Detail, garage and golden-hour portraits</p></article>
+      <article class="work rv"><div class="shot">Video coming soon</div><h3>Event Coverage</h3><p>Meetups, launches and highlights</p></article>
+      <article class="work rv"><div class="shot">Photo coming soon</div><h3>Brand & Gear</h3><p>Product and lifestyle photography</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="reel">
+  <div class="wrap">
+    <div class="head rv"><h2>Showreel</h2><p>Bike montages and edits in motion.</p></div>
+    <div class="shot rv">Reel coming soon</div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="head rv"><h2>Packages</h2><p>Rates for rides, events and brand work.</p></div>
+    <div class="row rv"><h3>Half-Day Shoot</h3><p>Up to 4 hours. 80 edited photos or a 1-minute bike montage.<b>Delivery: photos 7 days, video 14 days</b></p><div class="price">₱0.00</div></div>
+    <div class="row rv"><h3>Full-Day Production</h3><p>Up to 10 hours. 250 edited photos and a 3-minute film or montage.<b>Delivery: photos 7 days, video 14 days</b></p><div class="price">₱0.00</div></div>
+    <div class="row rv"><h3>Brand / Crew Retainer</h3><p>2 shoot days, 60 photos and 8 short montages or reels monthly.<b>Monthly schedule</b></p><div class="price">₱0.00 <small>/ month</small></div></div>
+    <p class="note rv">Already have footage? Custom video editing (color grading, pacing, montage cuts) is quoted per project. <a href="#contact">Ask for a quote</a></p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head rv"><h2>How it works</h2><p>Three steps from inquiry to delivery.</p></div>
+    <ol class="steps">
+      <li class="rv"><h3>Brief & deposit</h3><p>Send your date, route or location and shoot details. A 30% deposit locks in your slot.</p></li>
+      <li class="rv"><h3>Shoot day</h3><p>We follow the agreed shot list, rolling angles and timeline.</p></li>
+      <li class="rv"><h3>Edit & delivery</h3><p>Receive your online gallery and video files. One round of video revisions is included.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="faq-side rv">
+      <h2>Questions</h2>
+      <dl>
+        <div><dt>Photos</dt><dd>7 days</dd></div>
+        <div><dt>Video</dt><dd>14 days</dd></div>
+        <div><dt>Deposit</dt><dd>30%</dd></div>
+        <div><dt>Free travel</dt><dd>30 km</dd></div>
+      </dl>
+      <p>Something else on your mind?</p>
+      <a class="btn solid" href="#contact">Ask Nate</a>
+    </div>
+    <div>
+      <details name="faq" open><summary>How long does delivery take?</summary><p>Edited photos in 7 days, video and montages in 14 days. Retainer work follows an agreed monthly schedule.</p></details>
+      <details name="faq"><summary>Do you give raw files?</summary><p>Raw files are not included by default. You can request them as a paid add-on.</p></details>
+      <details name="faq"><summary>Are there travel fees?</summary><p>Travel within 30 km is free. Farther routes or locations are quoted before you pay the deposit.</p></details>
+      <details name="faq"><summary>Can I reschedule?</summary><p>Yes, once at no cost with 7 days' notice. The deposit moves to the new date and is non-refundable upon cancellation.</p></details>
+      <details name="faq"><summary>Can you edit bike clips or footage I already have?</summary><p>Yes. Send a sample clip, music vibe and desired length for a custom quote.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's shoot<br>your next ride.</h2>
+    <p>Available for bike montages, ride shoots, events, brand content, portraits and video editing.</p>
+    <div class="soc">
+      <a class="fb" href="https://facebook.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg><span><b>Facebook</b><small>Message us or see updates</small></span><span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="ig" href="https://instagram.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span><b>Instagram</b><small>Watch reels and photos</small></span><span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="contacts">
+      <div><small>Phone</small><a href="tel:+639000000000">+63 900 000 0000</a></div>
+      <div><small>Email</small><a href="mailto:hello@example.com">hello@example.com</a></div>
+      <div><small>Area</small>Batangas City & nearby</div>
+    </div>
+    
+    <div class="bottom"><span>© 2026 Nate Productions</span><span>Developed by Starlynx Solutions</span></div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a href="tel:+639000000000">Call</a>
+  <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<script>
+// Progressive enhancement: without JS, nothing is ever hidden.
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.remove('off');
+    io.unobserve(target);
+  }), { rootMargin: '0px 0px -10%' });
+
+  document.querySelectorAll('.rv').forEach(el => {
+    el.classList.add('off');
+    io.observe(el);
+  });
+}
+
+// Mark the nav link for the section on screen.
+if ('IntersectionObserver' in window) {
+  const links = document.querySelectorAll('header nav a');
+  const spy = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) links.forEach(a => a.classList.toggle('here', a.hash === `#${target.id}`));
+  }), { rootMargin: '-45% 0px -54%' });
+  document.querySelectorAll('section, footer').forEach(el => spy.observe(el));
+}
+</script>
+</body>
+</html>
